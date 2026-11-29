@@ -4,187 +4,63 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Terms of Service - DashFiles</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #667eea 100%);
-            background-size: 400% 400%;
-            animation: gradientShift 15s ease infinite;
-            min-height: 100vh;
-            padding: 40px 20px;
-            line-height: 1.6;
-        }
-
-        @keyframes gradientShift {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(20px);
-            border-radius: 24px;
-            padding: 50px;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
-            animation: slideUp 0.8s ease-out;
-        }
-
-        @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .header {
-            text-align: center;
-            margin-bottom: 50px;
-        }
-
-        .header h1 {
-            font-size: 2.5rem;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-
-        .header p {
-            color: #6b7280;
-            font-size: 1.1rem;
-        }
-
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: #667eea;
-            text-decoration: none;
-            font-weight: 600;
-            margin-bottom: 30px;
-            transition: all 0.3s ease;
-        }
-
-        .back-link:hover {
-            color: #764ba2;
-            transform: translateX(-5px);
-        }
-
-        .content {
-            color: #374151;
-        }
-
-        h2 {
-            color: #1f2937;
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin: 40px 0 20px 0;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #e5e7eb;
-        }
-
-        h3 {
-            color: #374151;
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin: 30px 0 15px 0;
-        }
-
-        p {
-            margin-bottom: 16px;
-            text-align: justify;
-        }
-
-        ul {
-            margin: 16px 0;
-            padding-left: 24px;
-        }
-
-        li {
-            margin-bottom: 8px;
-        }
-
-        .highlight {
-            background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(249, 115, 22, 0.05));
-            padding: 20px;
-            border-radius: 12px;
-            border-left: 4px solid #f97316;
-            margin: 20px 0;
-        }
-
-        .important {
-            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(239, 68, 68, 0.05));
-            padding: 20px;
-            border-radius: 12px;
-            border-left: 4px solid #ef4444;
-            margin: 20px 0;
-        }
-
-        .good-to-know {
-            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(102, 126, 234, 0.05));
-            padding: 20px;
-            border-radius: 12px;
-            border-left: 4px solid #667eea;
-            margin: 20px 0;
-        }
-
-        .last-updated {
-            text-align: center;
-            color: #6b7280;
-            font-style: italic;
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid #e5e7eb;
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                padding: 30px 25px;
-                margin: 10px;
-            }
-
-            .header h1 {
-                font-size: 2rem;
-            }
-
-            h2 {
-                font-size: 1.3rem;
-            }
-        }
-    </style>
+    <meta name="description" content="The rules for using DashFiles: what you can share, how long files are kept and what we are responsible for.">
+    <link rel="canonical" href="https://dashfiles.co/privacy">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dashfiles.co/privacy">
+    <meta property="og:site_name" content="DashFiles">
+    <meta property="og:title" content="Terms of Service - DashFiles">
+    <meta property="og:description" content="The rules for using DashFiles: what you can share, how long files are kept and what we are responsible for.">
+    <meta property="og:image" content="https://dashfiles.co/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="theme-color" content="#08080d" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap">
+    <link rel="stylesheet" href="/assets/df.css">
+    <script>
+        // Set the theme before first paint so there's no flash
+        (function () {
+            var t;
+            try { t = localStorage.getItem('dashfiles-theme'); } catch (e) {}
+            if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', t);
+        })();
+    </script>
+    
 </head>
 <body>
-    <div class="container">
-        <a href="index.html" class="back-link">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
-            </svg>
-            Back to DashFiles
-        </a>
-
-        <div class="header">
-            <h1>Terms of Service</h1>
-            <p>Rules and guidelines for using DashFiles</p>
+    <a class="df-skip" href="#main">Skip to content</a>
+    <header class="df-nav">
+        <div class="df-nav__inner">
+            <a class="df-brand" href="/" aria-label="DashFiles home"><svg class="df-brand__mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#6c5ce7"/><path d="M19 17h12.5C42 17 48 23.5 48 32s-6 15-16.5 15H19z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M30 32h9" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg><span>DashFiles</span></a>
+            <nav class="df-nav__links" aria-label="Main">
+                <a class="df-nav__link" href="/">Upload</a>
+                <a class="df-nav__link" href="/about">About</a>
+                <a class="df-nav__link" href="/privacy" aria-current="page">Terms</a>
+                <button class="theme-toggle" id="themeToggle" type="button" data-df-theme-toggle aria-label="Switch between light and dark theme">
+                    <span class="theme-indicator">
+                        <svg class="theme-icon sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>
+                        <svg class="theme-icon moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+                    </span>
+                </button>
+            </nav>
         </div>
+    </header>
 
-        <div class="content">
-            <div class="important">
-                <strong>Important:</strong> By using DashFiles, you agree to these terms. If you don't agree, please don't use our service. This service is provided "as-is" with no guarantees of availability or data retention.
-            </div>
+    <main id="main" class="df-hero-light">
+        <div class="df-container">
+            <header class="df-page-hero">
+                <h1 class="df-h1">Terms of Service</h1>
+                <p class="df-lead">Rules and guidelines for using DashFiles.</p>
+                <p class="df-note">Last updated May 30, 2025</p>
+            </header>
+            <article class="df-prose df-measure">
+<p class="df-callout"><strong>Important:</strong> By using DashFiles, you agree to these terms. If you don't agree, please don't use our service. This service is provided "as-is" with no guarantees of availability or data retention.</p>
 
             <h2>1. Acceptance of Terms</h2>
 
@@ -194,15 +70,13 @@
 
             <p>DashFiles is a temporary file hosting service that allows users to upload and share files via unique URLs. The service is provided free of charge and is intended for temporary file sharing purposes only.</p>
 
-            <div class="highlight">
-                <strong>Key Service Characteristics:</strong>
+            <p class="df-callout"><strong>Key Service Characteristics:</strong>
                 <ul>
                     <li>Temporary file storage (files may be deleted at any time)</li>
                     <li>No user accounts or registration required</li>
                     <li>File sharing via unique URLs</li>
                     <li>No guaranteed uptime or availability</li>
-                </ul>
-            </div>
+                </ul></p>
 
             <h2>3. Acceptable Use Policy</h2>
 
@@ -227,9 +101,7 @@
 
             <h2>4. File Management and Deletion</h2>
 
-            <div class="important">
-                <strong>Critical Warning:</strong> Files uploaded to DashFiles may be deleted at any time without notice. We do not guarantee any specific retention period and are not responsible for data loss.
-            </div>
+            <p class="df-callout"><strong>Critical Warning:</strong> Files uploaded to DashFiles may be deleted at any time without notice. We do not guarantee any specific retention period and are not responsible for data loss.</p>
 
             <p>We reserve the right to delete files:</p>
             <ul>
@@ -261,9 +133,7 @@
 
             <p>Your privacy is important to us. Please review our Privacy Policy to understand how we collect, use, and protect your information.</p>
 
-            <div class="good-to-know">
-                <strong>Remember:</strong> Anyone with access to your file URLs can download your files. Only share URLs with intended recipients.
-            </div>
+            <p class="df-callout"><strong>Remember:</strong> Anyone with access to your file URLs can download your files. Only share URLs with intended recipients.</p>
 
             <h2>8. Disclaimers and Limitations</h2>
 
@@ -348,14 +218,44 @@
 
             <p>If you believe content on DashFiles violates these terms or applicable laws, please report it through our service channels. We will investigate and take appropriate action.</p>
 
-            <div class="highlight">
-                <strong>Final Reminder:</strong> DashFiles is a temporary file sharing service. Always maintain backups of important files and use the service responsibly.
-            </div>
+            <p class="df-callout"><strong>Final Reminder:</strong> DashFiles is a temporary file sharing service. Always maintain backups of important files and use the service responsibly.</p>
+            </article>
         </div>
+    </main>
 
-        <div class="last-updated">
-            Last updated: May 30, 2025
+    <footer class="df-footer">
+        <div class="df-container">
+            <div class="df-footer__row">
+                <div class="df-footer__brand">
+                    <a class="df-brand" href="/" aria-label="DashFiles home"><svg class="df-brand__mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#6c5ce7"/><path d="M19 17h12.5C42 17 48 23.5 48 32s-6 15-16.5 15H19z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M30 32h9" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg><span>DashFiles</span></a>
+                    <p>Drop a file, get a link. No account, no ads.</p>
+                </div>
+                <ul class="df-footer__links">
+                    <li><a href="/">Upload a file</a></li>
+                    <li><a href="/send-files-to-phone">Send files to your phone</a></li>
+                    <li><a href="/share-video-link">Share a video link</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/privacy">Terms</a></li>
+                </ul>
+            </div>
+            <hr class="df-footer__rule">
+            <p class="df-footer__legal">&copy; <span data-df-year>2026</span> DashFiles. Files are kept for 30 days.</p>
         </div>
-    </div>
+    </footer>
+    <script>document.querySelectorAll('[data-df-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });</script>
+    <script>
+        (function () {
+            var btn = document.querySelector('[data-df-theme-toggle]');
+            if (!btn) return;
+            btn.addEventListener('click', function () {
+                var root = document.documentElement;
+                var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                root.classList.add('df-theme-switching');
+                root.setAttribute('data-theme', next);
+                try { localStorage.setItem('dashfiles-theme', next); } catch (e) {}
+                setTimeout(function () { root.classList.remove('df-theme-switching'); }, 300);
+            });
+        })();
+    </script>
 </body>
 </html>

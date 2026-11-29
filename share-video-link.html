@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Share a video as a link that plays in the browser, free | DashFiles</title>
+    <meta name="description" content="Turn a video into a link people can watch straight away, without downloading it. Free, no account, up to 100 MB. Works great in WhatsApp and iMessage.">
+    <link rel="canonical" href="https://dashfiles.co/share-video-link">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://dashfiles.co/share-video-link">
+    <meta property="og:site_name" content="DashFiles">
+    <meta property="og:title" content="Share a video as a link that plays in the browser, free | DashFiles">
+    <meta property="og:description" content="Turn a video into a link people can watch straight away, without downloading it. Free, no account, up to 100 MB. Works great in WhatsApp and iMessage.">
+    <meta property="og:image" content="https://dashfiles.co/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="theme-color" content="#08080d" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap">
+    <link rel="stylesheet" href="/assets/df.css">
+    <script>
+        // Set the theme before first paint so there's no flash
+        (function () {
+            var t;
+            try { t = localStorage.getItem('dashfiles-theme'); } catch (e) {}
+            if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', t);
+        })();
+    </script>
+</head>
+<body>
+    <a class="df-skip" href="#main">Skip to content</a>
+    <header class="df-nav">
+        <div class="df-nav__inner">
+            <a class="df-brand" href="/" aria-label="DashFiles home"><svg class="df-brand__mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#6c5ce7"/><path d="M19 17h12.5C42 17 48 23.5 48 32s-6 15-16.5 15H19z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M30 32h9" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg><span>DashFiles</span></a>
+            <nav class="df-nav__links" aria-label="Main">
+                <a class="df-nav__link" href="/">Upload</a>
+                <a class="df-nav__link" href="/about">About</a>
+                <a class="df-nav__link" href="/privacy">Terms</a>
+                <button class="theme-toggle" id="themeToggle" type="button" data-df-theme-toggle aria-label="Switch between light and dark theme">
+                    <span class="theme-indicator">
+                        <svg class="theme-icon sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>
+                        <svg class="theme-icon moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+                    </span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="df-hero-light">
+        <div class="df-container">
+            <header class="df-page-hero">
+                <h1 class="df-h1">Share a video as a link that just <span class="df-dash">plays</span></h1>
+                <p class="df-lead">Upload a video and send the link. It plays in the browser on any phone or computer, so nobody has to download a big file to watch it.</p>
+                <p style="margin-top:28px"><a class="df-btn df-btn--primary df-btn--lg" href="/?ref=share-video-link">Share a file now</a></p>
+            </header>
+            <article class="df-prose df-measure">
+                <h2>Why a link beats an attachment</h2>
+                <ul>
+                    <li>Messaging apps squash video quality. A link keeps the original file.</li>
+                    <li>Email attachments are often capped at 20–25 MB. DashFiles takes up to 100 MB.</li>
+                    <li>The person you send it to can watch first and only download if they want a copy.</li>
+                </ul>
+
+                <h2>How to share a video</h2>
+                <ol class="df-grid df-grid--cols-3">
+                    <li class="df-step"><span class="df-step__num">01</span><h3 class="df-h3">Upload the video</h3><p class="df-body-sm">Drop it on the DashFiles page. MP4, MOV and WebM all work.</p></li>
+                    <li class="df-step"><span class="df-step__num">02</span><h3 class="df-h3">Copy the link</h3><p class="df-body-sm">Or tap share on your phone to send it straight to a chat.</p></li>
+                    <li class="df-step"><span class="df-step__num">03</span><h3 class="df-h3">They press play</h3><p class="df-body-sm">The video opens in a clean player with a download button underneath.</p></li>
+                </ol>
+
+                <h2>Good to know</h2>
+                <ul>
+                    <li>MP4 (H.264) plays on every browser. Some phones record in HEVC, which may not play in older desktop browsers, but it can always be downloaded.</li>
+                    <li>Videos are kept for 30 days, then deleted automatically.</li>
+                    <li>Anyone with the link can watch it.</li>
+                </ul>
+                <p style="margin-top:40px"><a class="df-btn df-btn--primary df-btn--lg" href="/?ref=share-video-link">Share a file now</a></p>
+            </article>
+        </div>
+    </main>
+
+    <footer class="df-footer">
+        <div class="df-container">
+            <div class="df-footer__row">
+                <div class="df-footer__brand">
+                    <a class="df-brand" href="/" aria-label="DashFiles home"><svg class="df-brand__mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#6c5ce7"/><path d="M19 17h12.5C42 17 48 23.5 48 32s-6 15-16.5 15H19z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M30 32h9" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg><span>DashFiles</span></a>
+                    <p>Drop a file, get a link. No account, no ads.</p>
+                </div>
+                <ul class="df-footer__links">
+                    <li><a href="/">Upload a file</a></li>
+                    <li><a href="/send-files-to-phone">Send files to your phone</a></li>
+                    <li><a href="/share-video-link">Share a video link</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/privacy">Terms</a></li>
+                </ul>
+            </div>
+            <hr class="df-footer__rule">
+            <p class="df-footer__legal">&copy; <span data-df-year>2026</span> DashFiles. Files are kept for 30 days.</p>
+        </div>
+    </footer>
+    <script>document.querySelectorAll('[data-df-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });</script>
+    <script>
+        (function () {
+            var btn = document.querySelector('[data-df-theme-toggle]');
+            if (!btn) return;
+            btn.addEventListener('click', function () {
+                var root = document.documentElement;
+                var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                root.classList.add('df-theme-switching');
+                root.setAttribute('data-theme', next);
+                try { localStorage.setItem('dashfiles-theme', next); } catch (e) {}
+                setTimeout(function () { root.classList.remove('df-theme-switching'); }, 300);
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -15,7 +15,11 @@ If step 2 never finishes, the record exists but S3 has no object for it. That ha
 
 The file's data was never stored (or is gone), so these files **can't be recovered**. The fix is to stop creating them, flag the ones that exist, and clean them up.
 
-## What's already fixed in this repo
+## Root cause found (Nov 2026)
+
+The bucket has a lifecycle rule (`AutoDelete`) that deletes every object 30 days after upload, and versioning is off, so expired files are gone for good. The database record stays behind, which is what produced the NoSuchKey error. `lambdas/retrieve/index.mjs` now checks the object exists before redirecting, and the site says files are kept for 30 days.
+
+## What was already fixed in this repo
 
 - `index.html`: the upload timeout used to be a fixed 2 minutes, which cut off large uploads (up to 100 MB) on slower connections. It now scales with file size (minimum 5 minutes). The page also warns before you leave mid-upload.
 - `admin.html`: when the admin API marks a file as missing, the dashboard:

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#08080d" media="(prefers-color-scheme: dark)">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="DashFiles Admin">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -12,7 +12,7 @@
     <title>DashFiles Admin</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap">
     <style>
         * {
             margin: 0;
@@ -21,31 +21,33 @@
         }
 
         :root {
-            --primary: #3b82f6;
-            --primary-dark: #2563eb;
-            --primary-light: #eff6ff;
-            --danger: #ef4444;
-            --danger-dark: #dc2626;
-            --danger-light: #fef2f2;
-            --success: #10b981;
-            --success-light: #ecfdf5;
-            --warning: #f59e0b;
-            --info: #06b6d4;
-            --purple: #8b5cf6;
-            --secondary: #64748b;
-            --text-primary: #0f172a;
-            --text-secondary: #475569;
-            --text-muted: #94a3b8;
-            --border: #e2e8f0;
-            --border-light: #f1f5f9;
+            --primary: #5b3fd1;
+            --primary-dark: #4a31b3;
+            --primary-light: rgba(91, 63, 209, 0.08);
+            --danger: #c62828;
+            --danger-dark: #a51f1f;
+            --danger-light: rgba(198, 40, 40, 0.07);
+            --success: #147b3d;
+            --success-light: rgba(20, 123, 61, 0.08);
+            --warning: #b45309;
+            --info: #0e7490;
+            --purple: #5b3fd1;
+            --secondary: #5c5970;
+            --text-primary: #12101f;
+            --text-secondary: #474459;
+            --text-muted: #5c5970;
+            --border: #e4e2ee;
+            --border-light: #f0eff6;
             --surface: #ffffff;
-            --surface-hover: #f8fafc;
-            --surface-selected: #eff6ff;
-            --background: #f8fafc;
-            --header-bg: rgba(255, 255, 255, 0.9);
-            --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --surface-hover: #f7f6fb;
+            --surface-selected: rgba(91, 63, 209, 0.06);
+            --background: #f7f6fb;
+            --header-bg: rgba(255, 255, 255, 0.88);
+            --on-primary: #ffffff;
+            --on-danger: #ffffff;
+            --shadow-xs: none;
+            --shadow-md: 0 0 0 1px var(--border);
+            --shadow-xl: 0 24px 60px -24px rgba(30, 20, 80, 0.35);
             --radius: 8px;
             --radius-lg: 12px;
             --transition: all 0.15s ease;
@@ -54,46 +56,58 @@
 
         @media (prefers-color-scheme: dark) {
             :root:not([data-theme="light"]) {
-                --primary: #60a5fa;
-                --primary-dark: #3b82f6;
-                --primary-light: rgba(96, 165, 250, 0.12);
-                --danger-light: rgba(239, 68, 68, 0.12);
-                --success-light: rgba(16, 185, 129, 0.12);
-                --text-primary: #f1f5f9;
-                --text-secondary: #cbd5e1;
-                --text-muted: #64748b;
-                --border: #334155;
-                --border-light: #1e293b;
-                --surface: #0f172a;
-                --surface-hover: #1e293b;
-                --surface-selected: rgba(96, 165, 250, 0.1);
-                --background: #020617;
-                --header-bg: rgba(15, 23, 42, 0.9);
+                --primary: #a898ff;
+                --primary-dark: #8f7cff;
+                --primary-light: rgba(168, 152, 255, 0.12);
+                --danger: #ff8a8a;
+                --danger-dark: #ff6b6b;
+                --danger-light: rgba(255, 138, 138, 0.1);
+                --success: #3ecf8e;
+                --success-light: rgba(62, 207, 142, 0.1);
+                --text-primary: #f6f5fb;
+                --text-secondary: #bdbbcb;
+                --text-muted: #9a98ab;
+                --border: #24233a;
+                --border-light: #17172a;
+                --surface: #0f0f17;
+                --surface-hover: #171722;
+                --surface-selected: rgba(168, 152, 255, 0.1);
+                --background: #08080d;
+                --header-bg: rgba(8, 8, 13, 0.8);
+                --on-primary: #0d0b1f;
+                --on-danger: #1a0606;
+                --shadow-xl: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
                 color-scheme: dark;
             }
         }
 
         :root[data-theme="dark"] {
-            --primary: #60a5fa;
-            --primary-dark: #3b82f6;
-            --primary-light: rgba(96, 165, 250, 0.12);
-            --danger-light: rgba(239, 68, 68, 0.12);
-            --success-light: rgba(16, 185, 129, 0.12);
-            --text-primary: #f1f5f9;
-            --text-secondary: #cbd5e1;
-            --text-muted: #64748b;
-            --border: #334155;
-            --border-light: #1e293b;
-            --surface: #0f172a;
-            --surface-hover: #1e293b;
-            --surface-selected: rgba(96, 165, 250, 0.1);
-            --background: #020617;
-            --header-bg: rgba(15, 23, 42, 0.9);
+            --primary: #a898ff;
+            --primary-dark: #8f7cff;
+            --primary-light: rgba(168, 152, 255, 0.12);
+            --danger: #ff8a8a;
+            --danger-dark: #ff6b6b;
+            --danger-light: rgba(255, 138, 138, 0.1);
+            --success: #3ecf8e;
+            --success-light: rgba(62, 207, 142, 0.1);
+            --text-primary: #f6f5fb;
+            --text-secondary: #bdbbcb;
+            --text-muted: #9a98ab;
+            --border: #24233a;
+            --border-light: #17172a;
+            --surface: #0f0f17;
+            --surface-hover: #171722;
+            --surface-selected: rgba(168, 152, 255, 0.1);
+            --background: #08080d;
+            --header-bg: rgba(8, 8, 13, 0.8);
+            --on-primary: #0d0b1f;
+            --on-danger: #1a0606;
+            --shadow-xl: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
             color-scheme: dark;
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Geist', ui-sans-serif, system-ui, -apple-system, sans-serif;
             background: var(--background);
             min-height: 100vh;
             line-height: 1.5;
@@ -267,10 +281,10 @@
 
         .btn svg { flex-shrink: 0; }
 
-        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary { background: var(--primary); color: var(--on-primary); }
         .btn-primary:hover { background: var(--primary-dark); }
 
-        .btn-danger { background: var(--danger); color: #fff; }
+        .btn-danger { background: var(--danger); color: var(--on-danger); }
         .btn-danger:hover { background: var(--danger-dark); }
 
         .btn-ghost {
@@ -627,7 +641,7 @@
             display: block;
             font-size: 0.6875rem;
             color: var(--text-muted);
-            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
@@ -1028,7 +1042,7 @@
         }
         .sheet-details dt { color: var(--text-muted); }
         .sheet-details dd { color: var(--text-secondary); overflow-wrap: anywhere; }
-        .sheet-details dd code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; }
+        .sheet-details dd code { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; }
         .sheet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
         .sheet-actions .btn { justify-content: center; min-height: 48px; }
         .sheet-actions .btn-danger { grid-column: 1 / -1; }
@@ -1462,6 +1476,7 @@
                         <dt>Type</dt><dd>${escapeHtml(file.contentType || 'Unknown')}</dd>
                         <dt>Size</dt><dd>${formatFileSize(file.fileSize || 0)}</dd>
                         <dt>Downloads</dt><dd>${(file.downloadCount || 0).toLocaleString()}</dd>
+                        <dt>Preview views</dt><dd>${(file.viewCount || 0).toLocaleString()}</dd>
                         <dt>Uploaded</dt><dd>${escapeHtml(formatDate(file.uploadDate))}</dd>
                         <dt>File ID</dt><dd><code>${escapeHtml(file.fileId)}</code></dd>
                         ${objectMissing(file) ? `<dt>Status</dt><dd>${isUploading(file) ? 'Still uploading' : '<strong style="color:var(--danger)">Missing from storage</strong>'}</dd>` : ''}
