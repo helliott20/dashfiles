@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <title>DashFiles: Share a file with a link and QR code, free, no sign-up</title>
-    <meta name="description" content="Upload a file up to 100 MB and get a share link and QR code in seconds. Videos, photos and PDFs open in the browser. Free, no account, no ads. Files are kept for 30 days.">
+    <meta name="description" content="Upload a file up to 100 MB and get a share link and QR code in seconds. Videos, photos and PDFs open in the browser. Free, no account, no ads.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="https://dashfiles.co/">
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
@@ -45,12 +45,12 @@
           "@type": "WebApplication",
           "name": "DashFiles",
           "url": "https://dashfiles.co/",
-          "description": "Upload a file and get a share link and QR code. Free, no account needed, files up to 100 MB kept for 30 days.",
+          "description": "Upload a file and get a share link and QR code. Free, no account needed, files up to 100 MB.",
           "applicationCategory": "UtilitiesApplication",
           "operatingSystem": "Any",
           "browserRequirements": "Requires JavaScript",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
-          "featureList": ["Share link for every file", "QR code for phones", "Video, photo, audio and PDF previews in the browser", "No account needed", "Files up to 100 MB", "Files kept for 30 days"],
+          "featureList": ["Share link for every file", "QR code for phones", "Video, photo, audio and PDF previews in the browser", "No account needed", "Files up to 100 MB"],
           "screenshot": "https://dashfiles.co/og-image.png",
           "publisher": { "@type": "Organization", "name": "DashFiles", "url": "https://dashfiles.co/", "logo": "https://dashfiles.co/web-app-manifest-512x512.png" }
         },
@@ -59,7 +59,7 @@
           "mainEntity": [
             { "@type": "Question", "name": "Do I need an account?", "acceptedAnswer": { "@type": "Answer", "text": "No. Open the page, add a file and you have a link. There's nothing to sign up for." } },
             { "@type": "Question", "name": "How big can a file be?", "acceptedAnswer": { "@type": "Answer", "text": "Up to 100 MB per file." } },
-            { "@type": "Question", "name": "How long are files kept?", "acceptedAnswer": { "@type": "Answer", "text": "30 days from upload. After that the file is deleted automatically and the link stops working." } },
+            { "@type": "Question", "name": "How long are files kept?", "acceptedAnswer": { "@type": "Answer", "text": "There's no set time limit. We may remove files, but we don't usually. Keep your own copy of anything important." } },
             { "@type": "Question", "name": "Can people watch a video without downloading it?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Videos, photos, audio and PDFs open in the browser from the share link, with a download button if they want a copy." } },
             { "@type": "Question", "name": "Who can open my file?", "acceptedAnswer": { "@type": "Answer", "text": "Anyone who has the link. There are no passwords, so only share links with people you trust and avoid uploading anything sensitive." } }
           ]
@@ -381,7 +381,7 @@
     <main id="main" class="df-hero-light">
         <div class="df-container">
             <section class="df-hero" aria-labelledby="heroTitle">
-                <span class="df-pill"><span class="df-pill__dot" aria-hidden="true"></span>No account · up to 100 MB · kept 30 days</span>
+                <span class="df-pill"><span class="df-pill__dot" aria-hidden="true"></span>No account needed · up to 100 MB</span>
                 <h1 class="df-h1" id="heroTitle">Share a file in <span class="df-dash">one link</span></h1>
                 <p class="df-lead">Drop a file here and get a link and a QR code. Videos, photos and PDFs open right in the browser. No sign-up and no ads.</p>
             </section>
@@ -453,7 +453,7 @@
         </section>
 
                 <aside class="disclaimer">
-                    <strong>Files are kept for 30 days,</strong> then deleted automatically. Keep your own copy of anything important.
+                    <strong>We may remove files, but we don’t usually.</strong> Keep your own copy of anything important.
                 </aside>
             </div>
 
@@ -499,7 +499,7 @@
                     </details>
                     <details>
                         <summary>How long are files kept?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></summary>
-                        <p>30 days from upload. After that the file is deleted automatically and the link stops working, so don't use DashFiles as your only copy.</p>
+                        <p>There's no set time limit. We may remove files, but we don't usually. Don't use DashFiles as your only copy.</p>
                     </details>
                     <details>
                         <summary>Who can open my file?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></summary>
@@ -527,7 +527,7 @@
                 </ul>
             </div>
             <hr class="df-footer__rule">
-            <p class="df-footer__legal">&copy; <span data-df-year>2026</span> DashFiles. Files are kept for 30 days.</p>
+            <p class="df-footer__legal">&copy; <span data-df-year>2026</span> DashFiles. We may remove files, but we don’t usually.</p>
         </div>
     </footer>
     <script>document.querySelectorAll('[data-df-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });</script>

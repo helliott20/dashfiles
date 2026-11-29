@@ -17,7 +17,7 @@ The file's data was never stored (or is gone), so these files **can't be recover
 
 ## Root cause found (Nov 2026)
 
-The bucket has a lifecycle rule (`AutoDelete`) that deletes every object 30 days after upload, and versioning is off, so expired files are gone for good. The database record stays behind, which is what produced the NoSuchKey error. `lambdas/retrieve/index.mjs` now checks the object exists before redirecting, and the site says files are kept for 30 days.
+The bucket had a lifecycle rule (`AutoDelete`) that deleted every object 30 days after upload. It was removed on 29 Nov 2026, but files it had already deleted are gone for good because versioning is off. The database record stays behind, which is what produced the NoSuchKey error. `lambdas/retrieve/index.mjs` now checks the object exists before redirecting, and the site now says we may remove files but usually don't.
 
 ## What was already fixed in this repo
 

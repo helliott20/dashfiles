@@ -18,7 +18,8 @@ const REGION = process.env.AWS_REGION || 'eu-north-1';
 const BUCKET = process.env.BUCKET_NAME;
 const TABLE = process.env.TABLE_NAME;
 const SITE = 'https://dashfiles.co';
-const EXPIRY_DAYS = Number(process.env.EXPIRY_DAYS || 30); // matches the bucket's AutoDelete lifecycle rule
+// Set EXPIRY_DAYS only if the bucket has a matching lifecycle rule; 0 means files have no fixed expiry
+const EXPIRY_DAYS = Number(process.env.EXPIRY_DAYS || 0);
 const SIGNED_TTL = 3600;
 const TEXT_PREVIEW_LIMIT = 512 * 1024;
 
@@ -204,7 +205,7 @@ ${body}
     <ul class="df-footer__links"><li><a href="${SITE}/">Upload a file</a></li><li><a href="${SITE}/about">About</a></li><li><a href="${SITE}/privacy">Terms</a></li></ul>
   </div>
   <hr class="df-footer__rule">
-  <p class="df-footer__legal">&copy; ${new Date().getFullYear()} DashFiles. Files are kept for ${EXPIRY_DAYS} days.</p>
+  <p class="df-footer__legal">&copy; ${new Date().getFullYear()} DashFiles. We may remove files, but we don’t usually.</p>
 </div></footer>
 <div class="pv__toast" id="pvToast" role="status" aria-live="polite"></div>
 <script>
@@ -222,7 +223,7 @@ function messagePage(statusCode, title, message) {
         body: `
   <div class="pv__head"><span class="pv__badge" aria-hidden="true">?</span><div class="pv__title"><h1 class="pv__name">${esc(title)}</h1><p class="pv__meta">${esc(message)}</p></div></div>
   <div class="pv__stage"><div class="pv__empty"><span class="pv__badge" aria-hidden="true">?</span><h2 class="df-h3">Nothing to show</h2>
-    <p>Ask the person who sent you the link to upload it again. Files on DashFiles are kept for ${EXPIRY_DAYS} days.</p>
+    <p>Ask the person who sent you the link to upload it again.</p>
     <a class="df-btn df-btn--primary" href="${SITE}/?ref=missing">Share a file</a></div></div>`,
     }));
 }
@@ -245,22 +246,22 @@ export const handler = async (event) => {
         const { Item: item } = await ddb.send(new GetCommand({ TableName: TABLE, Key: { fileId } }));
         if (!item) {
             return wantsJson ? json(404, { available: false })
-                : messagePage(404, 'This file isn’t available', 'It may have expired or been removed.');
+                : messagePage(404, 'This file isn’t available', 'It may have been removed.');
         }
 
         if (!(await exists(item.s3Key))) {
             return wantsJson ? json(410, { available: false })
-                : messagePage(410, 'This file isn’t available', 'It may not have finished uploading, or it has expired.');
+                : messagePage(410, 'This file isn’t available', 'It may not have finished uploading, or it has been removed.');
         }
 
         const uploaded = new Date(item.uploadDate);
-        const expires = new Date(uploaded.getTime() + EXPIRY_DAYS * 86400000);
+        const expires = EXPIRY_DAYS > 0 ? new Date(uploaded.getTime() + EXPIRY_DAYS * 86400000) : null;
         const name = item.originalName || 'Shared file';
         const ext = extOf(name);
         const kind = kindOf(item.contentType, ext);
 
         if (wantsJson) {
-            return json(200, { available: true, name, type: item.contentType, size: item.fileSize, uploaded: item.uploadDate, expires: expires.toISOString(), kind });
+            return json(200, { available: true, name, type: item.contentType, size: item.fileSize, uploaded: item.uploadDate, expires: expires ? expires.toISOString() : null, kind });
         }
         if (q.download === '1' || q.download === 'true') {
             await bump(fileId, 'downloadCount');
@@ -278,7 +279,7 @@ export const handler = async (event) => {
         const downloadUrl = `${pageUrl}?download=1`;
         const inlineUrl = kind === 'other' ? '' : await signed(item, 'inline');
         const sizeText = formatBytes(item.fileSize);
-        const meta = [sizeText, `Available until ${fmtDate(expires)}`].filter(Boolean).join(' · ');
+        const meta = [sizeText, expires ? `Available until ${fmtDate(expires)}` : `Shared ${fmtDate(uploaded)}`].filter(Boolean).join(' · ');
         const description = `${kindLabel[kind]}${sizeText ? ` · ${sizeText}` : ''} · Shared with DashFiles`;
 
         let og = `<meta property="og:url" content="${esc(pageUrl)}">\n`;
@@ -319,7 +320,7 @@ export const handler = async (event) => {
     <button class="df-btn df-btn--outlined pv__icon-btn" id="pvCopy" type="button" aria-label="Copy link">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span class="pv__label">Copy link</span></button>
   </div>
-  <p class="pv__note">Anyone with this link can open the file. Shared ${esc(fmtDate(uploaded))}.</p>`;
+  <p class="pv__note">Anyone with this link can open the file.</p>`;
 
         const script = `
 (function(){

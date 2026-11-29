@@ -13,7 +13,7 @@ const REGION = process.env.AWS_REGION || 'eu-north-1';
 const BUCKET_NAME = process.env.BUCKET_NAME;
 const TABLE_NAME = process.env.TABLE_NAME;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
-const EXPIRY_DAYS = Number(process.env.EXPIRY_DAYS || 30);
+const EXPIRY_DAYS = Number(process.env.EXPIRY_DAYS || 0);
 
 const s3 = new S3Client({ region: REGION });
 const ddb = DynamoDBDocumentClient.from(new DynamoDBClient({ region: REGION }));
@@ -73,7 +73,7 @@ export const handler = async (event) => {
             const files = items.map((f) => ({
                 ...f,
                 missing: !objects.has(f.s3Key),
-                expiresAt: f.uploadDate ? new Date(new Date(f.uploadDate).getTime() + EXPIRY_DAYS * 86400000).toISOString() : null,
+                expiresAt: EXPIRY_DAYS > 0 && f.uploadDate ? new Date(new Date(f.uploadDate).getTime() + EXPIRY_DAYS * 86400000).toISOString() : null,
             }));
             return reply(200, {
                 success: true, files, count: files.length, bucketSize,

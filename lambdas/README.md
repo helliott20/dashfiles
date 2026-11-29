@@ -18,4 +18,4 @@ cd lambdas/retrieve && cp ../../assets/df.css . && zip -j retrieve.zip index.mjs
 
 ## Retention
 
-The bucket's `AutoDelete` lifecycle rule removes objects 30 days after upload. `EXPIRY_DAYS` on both Lambdas must match it, because pages show "Available until" dates from it.
+Files have no fixed expiry: the bucket's only lifecycle rule clears out abandoned multipart uploads after a day. If you add an expiry rule again, set `EXPIRY_DAYS` on both Lambdas to match so pages show an "Available until" date.
